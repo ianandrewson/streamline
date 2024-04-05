@@ -12,8 +12,8 @@ export default meta
 type Story = StoryObj<typeof COMPONENT>
 
 export const StoryName: Story = {
-  render: args => (
-    <COMPONENT {...args} />
+  render: () => (
+    <COMPONENT />
   ),
   args: {
 
