@@ -1,0 +1,124 @@
+export type NoteRef = Pick<Note, "id"> | Pick<Link, "id">
+export type TicketStatus = "backlog" | "for development" | "in progress" | "in review" | "done" | "blocked" | "paused"
+export type UserRole = "admin" | "lead" | "dev"
+export type LinkType = "doc" | "web_page" | "other"
+
+export interface Ticket {
+  readonly id: string
+  readonly title: string
+  readonly assignee: Pick<User, "id"> | string
+  readonly points: number
+  readonly status: TicketStatus
+  readonly link: string
+  readonly startDate: string | null
+  readonly launchDate: string | null
+  readonly delta: number | null
+  readonly notes: ReadonlyArray<NoteRef>
+  readonly blockedBy: string | null
+  readonly tags: ReadonlyArray<Pick<Tag, "id">>
+  readonly created: string
+  readonly lastModified: string
+}
+
+export interface User {
+  id: string
+  name: string
+  role: UserRole
+}
+
+export interface Note {
+  readonly type: "note"
+  readonly id: string
+  readonly title: string
+  readonly body: string
+  readonly author: Pick<User, "id">
+  readonly created: string
+  readonly modified: string
+}
+
+export interface Link {
+  id: string
+  content: string
+  type: LinkType
+}
+
+export interface Tag {
+  id: string
+  value: string
+}
+
+export const Ticket_1: Ticket = 
+  {
+    id: "1",
+    title: "test 1",
+    assignee: "2",
+    points: 3,
+    status: "in progress",
+    link: "www.notareallink.com/ticket/1",
+    startDate: Date.now().toString(),
+    launchDate: null,
+    delta: null,
+    notes: [],
+    blockedBy: null,
+    tags: [],
+    created: "20240329135029",
+    lastModified: "20240329135107"
+  }
+
+export const Ticket_2: Ticket = {
+  id: "2",
+  title: "test 2",
+  assignee: "2",
+  points: 1,
+  status: "backlog",
+  link: "www.notareallink.com/ticket/2",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: "1",
+  tags: [],
+  created: "20240329135129",
+  lastModified: "20240329135207"
+}
+
+export const Ticket_3: Ticket = {
+  id: "3",
+  title: "test 3",
+  assignee: "2",
+  points: 2,
+  status: "backlog",
+  link: "www.notareallink.com/ticket/3",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: "2",
+  tags: [],
+  created: "20240329135229",
+  lastModified: "20240329135307"
+}
+
+export const Ticket_4: Ticket = {
+  id: "4",
+  title: "test 3",
+  assignee: "2",
+  points: 5,
+  status: "backlog",
+  link: "www.notareallink.com/ticket/4",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: "3",
+  tags: [],
+  created: "20240329135329",
+  lastModified: "20240329135407"
+}
+
+export const MOCK_TICKETS: ReadonlyArray<Ticket> = [
+  Ticket_1,
+  Ticket_2,
+  Ticket_3,
+  Ticket_4,
+]
