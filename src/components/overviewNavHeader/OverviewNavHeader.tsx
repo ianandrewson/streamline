@@ -3,8 +3,8 @@ import { getDayArray } from "./utils"
 import styled from "@emotion/styled"
 
 export interface OverviewNavHeaderProps {
-  readonly startDay: number
-  readonly length: number
+  readonly startDay?: number
+  readonly length?: number
 }
 
 export const OverviewNavHeader: React.FC<OverviewNavHeaderProps> = ({
