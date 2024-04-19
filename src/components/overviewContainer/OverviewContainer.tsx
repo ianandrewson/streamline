@@ -24,7 +24,6 @@ const Grid = styled.div`
   display: grid;
   grid-template-columns: repeat(22, 1fr);
   grid-template-rows: repeat(10, 1fr);
-  column-gap: 2px;
+  column-gap: 10px;
   row-gap: 2px;
-
 `

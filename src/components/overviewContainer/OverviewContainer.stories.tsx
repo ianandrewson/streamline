@@ -14,7 +14,7 @@ type Story = StoryObj<typeof OverviewContainer>
 
 export const RiverOverview: Story = {
   render: (args) => (
-    <div style={{ width: "1000px" }}>
+    <div style={{ width: "1200px" }}>
       <OverviewContainer {...args} />
     </div>
   ),

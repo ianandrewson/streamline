@@ -38,7 +38,7 @@ const Day = styled.div`
   width: 20px;
   border: black 1px solid;
   text-align: center;
-  margin: auto;
+  width: 99%;
 `
 
 /*
