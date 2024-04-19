@@ -1,4 +1,4 @@
-import { MOCK_TICKETS_1, MOCK_TICKETS_2, NoteRef, Tag, Ticket, User } from "./tickets"
+import { BlockedBy, MOCK_TICKETS_1, MOCK_TICKETS_2, NoteRef, Tag, Ticket, User } from "./tickets"
 
 export interface Stream {
   readonly id: string
@@ -8,7 +8,7 @@ export interface Stream {
   readonly created: string
   readonly assignee: User["id"]
   readonly phase: number | null
-  readonly isBlockedBy: Ticket["id"] | Stream["id"] | null
+  readonly blockedBy: BlockedBy | null
   readonly tags: ReadonlyArray<Tag["id"]>
 }
 
@@ -21,7 +21,7 @@ export const MOCK_STREAM_1 = {
   lastModified: "20241329134710",
   assignee: "2",
   phase: null,
-  isBlockedBy: null,
+  blockedBy: null,
   tags: []
 }
 
@@ -34,6 +34,6 @@ export const MOCK_STREAM_2 = {
   lastModified: "20241329134710",
   assignee: "2",
   phase: null,
-  isBlockedBy: null,
+  blockedBy: { type: "stream", id: "1" },
   tags: []
 }

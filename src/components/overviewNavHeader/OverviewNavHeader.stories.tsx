@@ -11,12 +11,26 @@ const meta: Meta<typeof OverviewNavHeader> = {
 export default meta
 type Story = StoryObj<typeof OverviewNavHeader>
 
-export const StoryName: Story = {
+export const DevMonth: Story = {
   render: (args) => (
-    <OverviewNavHeader {...args} />
+    <div style={{ width: "1000px" }}>
+      <OverviewNavHeader {...args} />
+    </div>
   ),
   args: {
     startDay: 0,
     length: 20,
   },
+}
+
+export const DevWeek: Story = {
+  render: (args) => (
+    <div style={{ width: "1000px"}}>
+      <OverviewNavHeader {...args} />
+    </div>
+  ),
+  args: {
+    startDay: 3,
+    length: 5
+  }
 }

@@ -1,5 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { OverviewContainer, OverviewContainerProps } from "./OverviewContainer"
+import { MOCK_RIVER } from "../../mocks/rivers"
 
 const meta: Meta<typeof OverviewContainer> = {
   component: OverviewContainer,
@@ -11,11 +12,13 @@ const meta: Meta<typeof OverviewContainer> = {
 export default meta
 type Story = StoryObj<typeof OverviewContainer>
 
-export const Default: Story = {
-  render: () => (
-    <OverviewContainer />
+export const RiverOverview: Story = {
+  render: (args) => (
+    <div style={{ width: "1000px" }}>
+      <OverviewContainer {...args} />
+    </div>
   ),
   args: {
-
+    river: MOCK_RIVER,
   },
 }

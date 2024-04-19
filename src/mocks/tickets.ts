@@ -3,6 +3,11 @@ export type TicketStatus = "backlog" | "for development" | "in progress" | "in r
 export type UserRole = "admin" | "lead" | "dev"
 export type LinkType = "doc" | "web_page" | "other"
 
+export interface BlockedBy {
+  type: "ticket" | "stream"
+  id: string
+}
+
 export interface Ticket {
   readonly id: string
   readonly title: string
