@@ -2,7 +2,7 @@ import React from "react"
 import styled from "@emotion/styled"
 import { OverviewNavHeader } from "../overviewNavHeader/OverviewNavHeader"
 import { River as RiverType } from "../../mocks/rivers"
-import { Stream } from "../stream/Stream"
+import { PlaceholderStream as Stream } from "../stream/Stream"
 
 
 export interface OverviewContainerProps {

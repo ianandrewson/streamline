@@ -2,6 +2,7 @@ import { BlockedBy, MOCK_TICKETS_1, MOCK_TICKETS_2, NoteRef, Tag, Ticket, User }
 
 export interface Stream {
   readonly id: string
+  readonly title: string
   readonly tickets: ReadonlyArray<Ticket>
   readonly notes: ReadonlyArray<NoteRef>
   readonly createdBy: string
@@ -14,6 +15,7 @@ export interface Stream {
 
 export const MOCK_STREAM_1 = {
   id: "1",
+  title: "Test Stream 1",
   tickets: MOCK_TICKETS_1,
   notes: [],
   createdBy: "1",
@@ -27,6 +29,7 @@ export const MOCK_STREAM_1 = {
 
 export const MOCK_STREAM_2 = {
   id: "1",
+  title: "Test Stream 2",
   tickets: MOCK_TICKETS_2,
   notes: [],
   createdBy: "1",

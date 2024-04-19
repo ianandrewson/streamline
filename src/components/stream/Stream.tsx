@@ -1,6 +1,7 @@
 import styled from "@emotion/styled"
 import React from "react"
 import { Stream as StreamType } from "../../mocks/streams"
+import { Accordion, AccordionSummary } from "@mui/material"
 
 export interface StreamProps {
   row: number
@@ -9,19 +10,22 @@ export interface StreamProps {
 
 export const Stream: React.FC<StreamProps> = ({ row, data }) => {
   return (
-    <PlaceholderStream row={row} />
+    <Accordion>
+      <AccordionSummary>{data.title}</AccordionSummary>
+    </Accordion>
   )
 }
 
-const PlaceholderStream = styled.div`
+export const PlaceholderStream: React.FC<StreamProps> = ({ row, data }) => {
+  return (
+    <PlaceholderContainer row={row} />
+  )
+}
+
+const PlaceholderContainer = styled.div`
   height: 40px;
   width: 100%;
   border: 1px solid black;
   grid-row: ${props => props.row};
   grid-column: 1 / span 22;
 `
-
-/*
-Hm hm hm. It is still be determined whether all rivers should be viewable on the timeline, or if a user should just see a list of rivers and select a single river to be placed on the timeline. 
-  This should be decided soon, as it will have a major impact on the containing element for a river, like whether or not it should be collapsable.
-*/

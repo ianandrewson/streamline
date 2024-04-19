@@ -1,5 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { Stream, StreamProps } from "./Stream"
+import { MOCK_STREAM_1 } from "@/mocks/streams"
 
 const meta: Meta<typeof Stream> = {
   component: Stream,
@@ -16,6 +17,7 @@ export const Default: Story = {
     <Stream {...args} />
   ),
   args: {
-    row: 1
+    row: 1,
+    data: MOCK_STREAM_1
   },
 }
