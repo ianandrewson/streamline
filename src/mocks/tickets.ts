@@ -1,4 +1,4 @@
-export type NoteRef = Pick<Note, "id"> | Pick<Link, "id">
+export type NoteRef = Note["id"] | Link["id"]
 export type TicketStatus = "backlog" | "for development" | "in progress" | "in review" | "done" | "blocked" | "paused"
 export type UserRole = "admin" | "lead" | "dev"
 export type LinkType = "doc" | "web_page" | "other"
@@ -6,7 +6,7 @@ export type LinkType = "doc" | "web_page" | "other"
 export interface Ticket {
   readonly id: string
   readonly title: string
-  readonly assignee: Pick<User, "id"> | string
+  readonly assignee: User["id"]
   readonly points: number
   readonly status: TicketStatus
   readonly link: string
@@ -15,7 +15,7 @@ export interface Ticket {
   readonly delta: number | null
   readonly notes: ReadonlyArray<NoteRef>
   readonly blockedBy: string | null
-  readonly tags: ReadonlyArray<Pick<Tag, "id">>
+  readonly tags: ReadonlyArray<Tag["id"]>
   readonly created: string
   readonly lastModified: string
 }
@@ -31,7 +31,7 @@ export interface Note {
   readonly id: string
   readonly title: string
   readonly body: string
-  readonly author: Pick<User, "id">
+  readonly author: User["id"]
   readonly created: string
   readonly modified: string
 }
@@ -54,7 +54,7 @@ export const Ticket_1: Ticket =
     assignee: "2",
     points: 3,
     status: "in progress",
-    link: "www.notareallink.com/ticket/1",
+    link: "https://www.notareallink.com/ticket/1",
     startDate: Date.now().toString(),
     launchDate: null,
     delta: null,
@@ -71,7 +71,7 @@ export const Ticket_2: Ticket = {
   assignee: "2",
   points: 1,
   status: "backlog",
-  link: "www.notareallink.com/ticket/2",
+  link: "https://www.notareallink.com/ticket/2",
   startDate: null,
   launchDate: null,
   delta: null,
@@ -88,7 +88,7 @@ export const Ticket_3: Ticket = {
   assignee: "2",
   points: 2,
   status: "backlog",
-  link: "www.notareallink.com/ticket/3",
+  link: "https://www.notareallink.com/ticket/3",
   startDate: null,
   launchDate: null,
   delta: null,
@@ -101,11 +101,11 @@ export const Ticket_3: Ticket = {
 
 export const Ticket_4: Ticket = {
   id: "4",
-  title: "test 3",
+  title: "test 4",
   assignee: "2",
   points: 5,
   status: "backlog",
-  link: "www.notareallink.com/ticket/4",
+  link: "https://www.notareallink.com/ticket/4",
   startDate: null,
   launchDate: null,
   delta: null,
@@ -116,9 +116,48 @@ export const Ticket_4: Ticket = {
   lastModified: "20240329135407"
 }
 
-export const MOCK_TICKETS: ReadonlyArray<Ticket> = [
+export const Ticket_5: Ticket = {
+  id: "5",
+  title: "test 5",
+  assignee: "2",
+  points: 2,
+  status: "backlog",
+  link: "https://www.notareallink.com/ticket/5",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: null,
+  tags: [],
+  created: "20240330135329",
+  lastModified: "20240330135407"
+}
+
+export const Ticket_6: Ticket = {
+  id: "6",
+  title: "test 6",
+  assignee: "2",
+  points: 3,
+  status: "backlog",
+  link: "https://www.notareallink.com/ticket/6",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: null,
+  tags: [],
+  created: "20240402135314",
+  lastModified: "20240402135419"
+}
+
+export const MOCK_TICKETS_1: ReadonlyArray<Ticket> = [
   Ticket_1,
   Ticket_2,
   Ticket_3,
   Ticket_4,
+]
+
+export const MOCK_TICKETS_2: ReadonlyArray<Ticket> = [
+  Ticket_5,
+  Ticket_6,
 ]

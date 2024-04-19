@@ -1,18 +1,18 @@
-import { MOCK_STREAM, Stream } from "./streams"
+import { MOCK_STREAM_1, MOCK_STREAM_2, Stream } from "./streams"
 import { NoteRef, User } from "./tickets"
 
 export interface River {
-  streams: ReadonlyArray<Pick<Stream, "id">>
+  streams: ReadonlyArray<Stream>
   notes: ReadonlyArray<NoteRef>
-  createdBy: Pick<User, "id">
+  createdBy: string
   created: string
   lastModified: string
 }
 
 export const MOCK_RIVER: River = {
-  streams: [MOCK_STREAM.id],
+  streams: [MOCK_STREAM_1, MOCK_STREAM_2],
   notes: [],
-  createdBy: "1" as User["id"],
+  createdBy: "1",
   created: "202413134812",
   lastModified: "202413134815"
 }
