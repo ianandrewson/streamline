@@ -1,3 +1,5 @@
+import dayjs from "dayjs"
+
 export type NoteRef = Note["id"] | Link["id"]
 export type TicketStatus = "backlog" | "for development" | "in progress" | "in review" | "done" | "blocked" | "paused"
 export type UserRole = "admin" | "lead" | "dev"
@@ -15,7 +17,7 @@ export interface Ticket {
   readonly points: number
   readonly status: TicketStatus
   readonly link: string
-  readonly startDate: string | null
+  readonly startDate: dayjs.Dayjs | null
   readonly launchDate: string | null
   readonly delta: number | null
   readonly notes: ReadonlyArray<NoteRef>
@@ -60,7 +62,7 @@ export const Ticket_1: Ticket =
     points: 3,
     status: "in progress",
     link: "https://www.notareallink.com/ticket/1",
-    startDate: Date.now().toString(),
+    startDate: dayjs(), // Transform from string to dayjs.Dayjs in transform layer
     launchDate: null,
     delta: null,
     notes: [],
@@ -155,6 +157,40 @@ export const Ticket_6: Ticket = {
   lastModified: "20240402135419"
 }
 
+export const Ticket_7: Ticket = {
+  id: "7",
+  title: "test 7",
+  assignee: "2",
+  points: 3,
+  status: "backlog",
+  link: "https://www.notareallink.com/ticket/7",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: null,
+  tags: [],
+  created: "20240513121132",
+  lastModified: "20240513121530",
+}
+
+export const Ticket_8: Ticket = {
+  id: "8",
+  title: "test 8",
+  assignee: "2",
+  points: 3,
+  status: "backlog",
+  link: "https://www.notareallink.com/ticket/7",
+  startDate: null,
+  launchDate: null,
+  delta: null,
+  notes: [],
+  blockedBy: null,
+  tags: [],
+  created: "20240513121132",
+  lastModified: "20240513121530",
+}
+
 export const MOCK_TICKETS_1: ReadonlyArray<Ticket> = [
   Ticket_1,
   Ticket_2,
@@ -165,4 +201,9 @@ export const MOCK_TICKETS_1: ReadonlyArray<Ticket> = [
 export const MOCK_TICKETS_2: ReadonlyArray<Ticket> = [
   Ticket_5,
   Ticket_6,
+]
+
+export const MOCK_TICKETS_3: ReadonlyArray<Ticket> = [
+  Ticket_7,
+  Ticket_8,
 ]

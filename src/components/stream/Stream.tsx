@@ -1,31 +1,50 @@
 import styled from "@emotion/styled"
-import React from "react"
+import React, { useState } from "react"
 import { Stream as StreamType } from "../../mocks/streams"
-import { Accordion, AccordionSummary } from "@mui/material"
+import { Ticket } from "../ticket/Ticket"
 
 export interface StreamProps {
-  row: number
   data: StreamType
+  col: number
+  row: number
 }
 
-export const Stream: React.FC<StreamProps> = ({ row, data }) => {
+  export const Stream: React.FC<StreamProps> = ({ col, row, data }) => {
+  const [open, setOpen] = useState(false)
+
+  const handleOpen = () => setOpen(!open)
+
+  let ticketPoints = 1
+  const tickets = data.tickets.map((ticket, i) => {
+    const currentTicketPoints = ticketPoints
+    ticketPoints += ticket.points
+    return (<Ticket key={ticket.title} ticket={ticket} col={currentTicketPoints} row={i + 2}/>)
+  })
+
   return (
-    <Accordion>
-      <AccordionSummary>{data.title}</AccordionSummary>
-    </Accordion>
+    <StyledStream streamStart={col} row={row} streamEnd={data.points + col} onClick={handleOpen}>
+      <p className="title">
+        {open ? "^" : ">" } {data.title}
+      </p>
+      {open && tickets}
+    </StyledStream>
   )
 }
 
-export const PlaceholderStream: React.FC<StreamProps> = ({ row, data }) => {
-  return (
-    <PlaceholderContainer row={row} />
-  )
-}
-
-const PlaceholderContainer = styled.div`
-  height: 40px;
-  width: 100%;
-  border: 1px solid black;
+const StyledStream = styled.div`
+  border: 1px solid red;
+  height: fit-content;
+  min-height: 50px;
+  display: grid;
+  grid-column: ${props => props.streamStart} / ${props => props.streamEnd};
   grid-row: ${props => props.row};
-  grid-column: 1 / span 22;
+  grid-template-columns: subgrid;
+  padding: 4px;
+  row-gap: 2px;
+
+  .title {
+    width: 100%;
+    row: 1;
+    grid-column: 1 / end;
+  }
 `

@@ -5,7 +5,7 @@ import { MOCK_RIVER } from "../../mocks/rivers"
 const meta: Meta<typeof OverviewContainer> = {
   component: OverviewContainer,
   title: "",
-  parameters: { layout: "centered" },
+  parameters: {},
   argTypes: {},
 }
 

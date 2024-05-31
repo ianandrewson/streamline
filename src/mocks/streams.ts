@@ -1,4 +1,6 @@
-import { BlockedBy, MOCK_TICKETS_1, MOCK_TICKETS_2, NoteRef, Tag, Ticket, User } from "./tickets"
+import dayjs from "dayjs"
+import { BlockedBy, MOCK_TICKETS_1, MOCK_TICKETS_2, MOCK_TICKETS_3, NoteRef, Tag, Ticket, User } from "./tickets"
+import { addPointsSkipWknds } from "@/components/overviewNavHeader/utils"
 
 export interface Stream {
   readonly id: string
@@ -11,7 +13,15 @@ export interface Stream {
   readonly phase: number | null
   readonly blockedBy: BlockedBy | null
   readonly tags: ReadonlyArray<Tag["id"]>
+  readonly startDate: dayjs.Dayjs // Will be transformed from BE string to this type in transform layer
+  readonly points: number // Won't exist in BE table, but can be calcd during query and thus added to the response
+  readonly estEndDate?: dayjs.Dayjs // Will be calc'd in transform layer
 }
+
+const mockOnePoints = MOCK_TICKETS_1.reduce((acc, curr) => {
+  acc += curr.points
+  return acc
+}, 0)
 
 export const MOCK_STREAM_1 = {
   id: "1",
@@ -19,24 +29,58 @@ export const MOCK_STREAM_1 = {
   tickets: MOCK_TICKETS_1,
   notes: [],
   createdBy: "1",
-  created: "20241329134710",
-  lastModified: "20241329134710",
+  created: "20240329034710",
+  lastModified: "20240329034710",
   assignee: "2",
   phase: null,
   blockedBy: null,
-  tags: []
+  tags: [],
+  startDate: dayjs(),
+  points: mockOnePoints,
+  estEndDate: addPointsSkipWknds(dayjs(), mockOnePoints)
 }
 
+const mockTwoPoints = MOCK_TICKETS_2.reduce((acc, curr) => {
+  acc += curr.points
+  return acc
+}, 0)
+
 export const MOCK_STREAM_2 = {
-  id: "1",
+  id: "2",
   title: "Test Stream 2",
   tickets: MOCK_TICKETS_2,
   notes: [],
   createdBy: "1",
-  created: "20241329134710",
-  lastModified: "20241329134710",
+  created: "20240329034710",
+  lastModified: "20240329034710",
   assignee: "2",
   phase: null,
   blockedBy: { type: "stream", id: "1" },
-  tags: []
+  tags: [],
+  points: mockTwoPoints,
+  // uh oh
+  startDate: null,
+  estEndDate: null
+}
+
+const mockThreePoints = MOCK_TICKETS_3.reduce((acc, curr) => {
+  acc += curr.points
+  return acc
+}, 0)
+
+export const MOCK_STREAM_3 = {
+  id: "3",
+  title: "Test Stream 3",
+  tickets: MOCK_TICKETS_3,
+  notes: [],
+  createdBy: "1",
+  created: "202405121457",
+  lastModified: "202405131527",
+  assignee: "2",
+  phase: null,
+  blockedBy: null,
+  tags: [],
+  points: 6,
+  startDate: dayjs().subtract(4, "day"),
+  estEndDate: addPointsSkipWknds(dayjs().subtract(4, "day"), mockThreePoints)
 }

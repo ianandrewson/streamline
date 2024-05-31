@@ -1,20 +1,22 @@
-import React from "react"
+import React, { useState } from "react"
 import { getDayArray } from "./utils"
 import styled from "@emotion/styled"
+import dayjs from "dayjs"
 
 export interface OverviewNavHeaderProps {
-  readonly startDay?: number
+  readonly startDay: dayjs.Dayjs
   readonly length?: number
 }
 
 export const OverviewNavHeader: React.FC<OverviewNavHeaderProps> = ({
-  startDay = 0,
+  startDay,
   length = 20
 }) => {
+  // const [timelineStart, setTimelineStart] = useState(dayjs())
 
   const dayArray = getDayArray(startDay, length)
 
-  const Days = dayArray.map(day => <Day>{day}</Day>)
+  const Days = dayArray.map((day, i) => <Day key={day + "-" + i}>{`${day.format("dd")} ${day.format("D")}`}</Day>)
 
   return(
     <DayContainer numDays={Days.length + 2}>
