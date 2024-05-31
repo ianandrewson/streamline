@@ -1,27 +1,50 @@
 import styled from "@emotion/styled"
-import React from "react"
+import React, { useState } from "react"
 import { Stream as StreamType } from "../../mocks/streams"
+import { Ticket } from "../ticket/Ticket"
 
 export interface StreamProps {
-  row: number
   data: StreamType
+  col: number
+  row: number
 }
 
-export const Stream: React.FC<StreamProps> = ({ row, data }) => {
+  export const Stream: React.FC<StreamProps> = ({ col, row, data }) => {
+  const [open, setOpen] = useState(false)
+
+  const handleOpen = () => setOpen(!open)
+
+  let ticketPoints = 1
+  const tickets = data.tickets.map((ticket, i) => {
+    const currentTicketPoints = ticketPoints
+    ticketPoints += ticket.points
+    return (<Ticket key={ticket.title} ticket={ticket} col={currentTicketPoints} row={i + 2}/>)
+  })
+
   return (
-    <PlaceholderStream row={row} />
+    <StyledStream streamStart={col} row={row} streamEnd={data.points + col} onClick={handleOpen}>
+      <p className="title">
+        {open ? "^" : ">" } {data.title}
+      </p>
+      {open && tickets}
+    </StyledStream>
   )
 }
 
-const PlaceholderStream = styled.div`
-  height: 40px;
-  width: 100%;
-  border: 1px solid black;
+const StyledStream = styled.div`
+  border: 1px solid red;
+  height: fit-content;
+  min-height: 50px;
+  display: grid;
+  grid-column: ${props => props.streamStart} / ${props => props.streamEnd};
   grid-row: ${props => props.row};
-  grid-column: 1 / span 22;
-`
+  grid-template-columns: subgrid;
+  padding: 4px;
+  row-gap: 2px;
 
-/*
-Hm hm hm. It is still be determined whether all rivers should be viewable on the timeline, or if a user should just see a list of rivers and select a single river to be placed on the timeline. 
-  This should be decided soon, as it will have a major impact on the containing element for a river, like whether or not it should be collapsable.
-*/
+  .title {
+    width: 100%;
+    row: 1;
+    grid-column: 1 / end;
+  }
+`

@@ -1,5 +1,6 @@
 import { Meta, StoryObj } from "@storybook/react"
 import { OverviewNavHeader, OverviewNavHeaderProps } from "./OverviewNavHeader"
+import dayjs from "dayjs"
 
 const meta: Meta<typeof OverviewNavHeader> = {
   component: OverviewNavHeader,
@@ -18,7 +19,7 @@ export const DevMonth: Story = {
     </div>
   ),
   args: {
-    startDay: 0,
+    startDay: dayjs(),
     length: 20,
   },
 }
@@ -30,7 +31,7 @@ export const DevWeek: Story = {
     </div>
   ),
   args: {
-    startDay: 3,
+    startDay: dayjs("05-21-2024").add(2, "day"),
     length: 5
   }
 }
