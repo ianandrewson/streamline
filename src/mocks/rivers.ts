@@ -1,4 +1,4 @@
-import { MOCK_STREAM_1, MOCK_STREAM_2, Stream } from "./streams"
+import { MOCK_STREAM_1, MOCK_STREAM_2, MOCK_STREAM_3, MOCK_STREAM_4, Stream } from "./streams"
 import { NoteRef, User } from "./tickets"
 
 export interface River {
@@ -10,7 +10,7 @@ export interface River {
 }
 
 export const MOCK_RIVER: River = {
-  streams: [MOCK_STREAM_1, MOCK_STREAM_2],
+  streams: [MOCK_STREAM_1, MOCK_STREAM_2, MOCK_STREAM_3, MOCK_STREAM_4],
   notes: [],
   createdBy: "1",
   created: "202413134812",
